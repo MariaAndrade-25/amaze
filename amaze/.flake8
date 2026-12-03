@@ -1,0 +1,11 @@
+[flake8]
+exclude =
+    .venv,
+    venv,
+    .testenv,
+    build,
+    dist,
+    .mypy_cache,
+    .pytest_cache,
+    __pycache__
+max-line-length = 79
