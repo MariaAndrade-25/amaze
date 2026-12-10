@@ -6,7 +6,7 @@ setup(
     description=(
         "Reusable maze generator developed for the 42 A-Maze-ing project"
     ),
-    author="atakata, amoura-d",
+    author="malves-a, mtomanar",
     packages=find_packages(include=["mazegen*"]),
     python_requires=">=3.10",
 )

@@ -1,4 +1,4 @@
-*This project has been created as part of the 42 curriculum by atakata, amoura-d.*
+*This project has been created as part of the 42 curriculum by malves-a, mtomanar.*
 
 # 🌀 A-Maze-ing
 
@@ -13,9 +13,8 @@
 
 ## Illustration
 
-<p align="center">
-  <img src="docs/demo.gif" alt="A-Maze-ing em execução" width="720">
-</p>
+Run the program to see the maze being carved step by step with the festive
+terminal theme and the interactive menu.
 
 ---
 
@@ -30,7 +29,7 @@ The generation engine is packaged as an independent, reusable library (`mazegen`
 | **Perfect maze** | `True` | A mathematical spanning tree — exactly one path between any two cells, no loops, no isolated areas. |
 | **Playable board** | `False` | A Pac-Man-style board with open corners, a central starting hub, and multiple independent loops for player mobility — with no 3×3 fully open area anywhere. |
 
-Both modes enforce a minimum grid size larger than 10×10 (`≥ 11×11`) so a centered **"42"** pattern made of fully closed cells is always embedded without being crossed by the solution path, and both can be watched being built through a toggleable real-time, step-by-step animation.
+Both modes embed a centered **"42"** pattern made of fully closed cells whenever the grid is large enough (at least `9×7`); smaller mazes are still generated with a console warning that the pattern was omitted. The solution path never crosses the pattern, and both modes can be watched being built through a toggleable real-time, step-by-step animation.
 
 ---
 
@@ -63,8 +62,8 @@ A plain text file of `KEY=VALUE` pairs. Blank lines and lines starting with `#` 
 
 | Key           | Mandatory | Type       | Description                                                                 | Example                |
 |---------------|:---------:|------------|-----------------------------------------------------------------------------|------------------------|
-| `WIDTH`       | yes       | `int` > 10 | Grid width, in cells (minimum `11` to fit the `"42"` pattern)               | `WIDTH=20`             |
-| `HEIGHT`      | yes       | `int` > 10 | Grid height, in cells (minimum `11` to fit the `"42"` pattern)              | `HEIGHT=15`            |
+| `WIDTH`       | yes       | `int` > 0 | Grid width, in cells (the `"42"` pattern needs at least `9`)               | `WIDTH=20`             |
+| `HEIGHT`      | yes       | `int` > 0 | Grid height, in cells (the `"42"` pattern needs at least `7`)              | `HEIGHT=15`            |
 | `ENTRY`       | yes       | `x,y`      | Entrance coordinates, inside the grid and outside the `"42"` pattern        | `ENTRY=0,0`            |
 | `EXIT`        | yes       | `x,y`      | Exit coordinates, inside the grid and outside the `"42"` pattern            | `EXIT=19,14`           |
 | `OUTPUT_FILE` | yes       | `str`      | Destination file for the hex-encoded maze                                   | `OUTPUT_FILE=maze.txt` |
@@ -142,7 +141,7 @@ This keeps `mazegen` independent from the terminal renderer.
 
 Generation uses an **iterative** Depth-First Search driven by an explicit stack (`list[tuple[int, int]]`).
 
-1. **Grid & `"42"` pattern validation** — dimensions are validated to be strictly greater than `10×10` (`≥ 11×11`). The central cells forming the `"42"` digits are flagged as reserved (`is_pattern_42 = True`) and initialized fully closed (`walls = 15`), raising a `ValueError` if `entry` or `exit` overlaps the pattern.
+1. **Grid & `"42"` pattern validation** — dimensions must be positive. When the grid is at least `9×7`, the central cells forming the `"42"` digits are flagged as reserved (`is_pattern_42 = True`) and initialized fully closed (`walls = 15`), raising a `ValueError` if `entry` or `exit` overlaps the pattern; on smaller grids the pattern is omitted with a console warning.
 2. **Carving the corridors** — from the entry cell, the algorithm picks a random unvisited neighbour (never a reserved cell), clears the shared wall bit, marks it visited and pushes it onto the stack; when stuck, it backtracks with `stack.pop()`.
 3. **Loop carving (`PERFECT=False`)** — extra connections are carved deterministically around the four corners and the central hub, then further internal walls are opened at random to create independent loops, while `_has_3x3_open()` rejects any move that would produce a 3×3 fully open area.
 4. **Wall consistency & path validation** — a final pass (`_enforce_wall_consistency()`) guarantees adjacent cells agree on their shared wall bits and keeps all `"42"` pattern boundaries sealed, while `get_solution()` verifies that the shortest path never crosses any `"42"` cell.
@@ -194,8 +193,8 @@ All generated suggestions were reviewed, tested, and verified manually before in
 
 | Member   | Login      | Responsibilities                                                                                     |
 |----------|------------|------------------------------------------------------------------------------------------------------|
-|  Aline   | `atakata` | `mazegen` core generator, bitmask encoding, DFS carving, loop generation, `pyproject.toml` packaging |
-| Amanda | `amoura-d` | `a_maze_ing.py` CLI, config parser, ANSI terminal rendering, interactive menu, animation callbacks   |
+| Maria    | `malves-a` | `mazegen` core generator, bitmask encoding, DFS carving, loop generation, `pyproject.toml` packaging |
+| Marcella | `mtomanar` | `a_maze_ing.py` CLI, config parser, ANSI terminal rendering, interactive menu, animation callbacks   |
 
 ### Planning & evolution
 
@@ -208,6 +207,16 @@ All generated suggestions were reviewed, tested, and verified manually before in
 - **What worked well:** separating `mazegen` from `src/` and `a_maze_ing.py` kept interfaces clear and testable.
 
 - **What could be improved:** adding unit tests (`pytest/unittest`) and potentially a MiniLibX (MLX) renderer or extra generation algorithms in future iterations.
+
+### Tools used
+
+- **Git / GitHub** — version control, branching, and pull-request based collaboration.
+- **Make** — automation of `install`, `run`, `debug`, `lint`, `package`, and cleanup tasks.
+- **flake8** and **mypy** — static analysis with the flags mandated by the subject (plus `--strict`).
+- **Python `pdb`** — step-by-step debugging through `make debug`.
+- **`maze_analyzer.py`** — validation of connectivity, loops, dead ends, and wall coherence.
+- **`python -m build` / `setuptools`** — building the reusable `mazegen` wheel and source distribution.
+- **AI assistant** — used only for brainstorming, documentation drafting, and style review, as described in the AI Usage section; every suggestion was reviewed and validated manually.
 
 ---
 

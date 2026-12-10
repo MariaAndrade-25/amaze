@@ -49,6 +49,6 @@ class Cell:
         """Convert the cell's wall bitmask into a hexadecimal character string.
 
         Returns:
-            A lowercase hex character for the wall configuration.
+            An uppercase hex character (0-F) for the wall configuration.
         """
-        return format(self.walls, "x")
+        return format(self.walls, "X")

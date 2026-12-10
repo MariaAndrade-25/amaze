@@ -14,6 +14,13 @@ def render_animation_frame(
     grid: list[list[Cell]],
     head: tuple[int, int],
 ) -> None:
+    """Render one animation frame and pause briefly.
+
+    Args:
+        renderer: Terminal renderer used to draw the frame.
+        grid: Current state of the maze grid.
+        head: (x, y) coordinates of the active carving cell.
+    """
     renderer.render_generation(grid, head)
     sys.stdout.flush()
     if ANIMATION_DELAY > 0:
@@ -21,6 +28,7 @@ def render_animation_frame(
 
 
 def main() -> None:
+    """Parse the CLI argument, run the controller, and handle failures."""
     if len(sys.argv) != 2:
         sys.stderr.write("Usage: python3 a_maze_ing.py <config.txt>\n")
         sys.exit(1)

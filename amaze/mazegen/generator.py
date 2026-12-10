@@ -25,11 +25,8 @@ class MazeGenerator:
         seed: int | None = None,
     ) -> None:
         """Initialize the maze generator with dimensions and options."""
-        if width <= 10 or height <= 10:
-            raise ValueError(
-                "Maze dimensions must be greater than 10x10 (minimum 11x11) "
-                "to fit the required '42' pattern."
-            )
+        if width <= 0 or height <= 0:
+            raise ValueError("Maze dimensions must be positive integers.")
         if not (0 <= entry[0] < width and 0 <= entry[1] < height):
             raise ValueError("Entry position is outside the maze.")
         if not (0 <= exit_pos[0] < width and 0 <= exit_pos[1] < height):
@@ -77,10 +74,15 @@ class MazeGenerator:
         ]
         pattern_height = len(pattern)
         pattern_width = len(pattern[0])
-        if self.width <= 10 or self.height <= 10:
-            raise ValueError(
-                "Maze must be larger than 10x10 to embed the '42' pattern."
+        if (
+            self.width < pattern_width + 2
+            or self.height < pattern_height + 2
+        ):
+            print(
+                "Warning: maze too small to fit the '42' pattern; "
+                "pattern omitted."
             )
+            return False
 
         center = (self.width // 2, self.height // 2)
         start_x = center[0] - (pattern_width // 2)
